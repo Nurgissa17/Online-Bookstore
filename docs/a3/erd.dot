@@ -1,0 +1,17 @@
+graph ERD {
+ graph [layout=neato, bgcolor="white", pad=0.12, splines=line, overlap=true, outputorder=edgesfirst, fontname="DejaVu Sans"];
+ node [shape=box, fontname="DejaVu Sans", fontsize=12, color="#333333", style="filled", fillcolor="#f4f4f4", margin="0.11,0.08"];
+ edge [fontname="DejaVu Sans", fontsize=10.5, color="#555555"];
+ Author [pos="90,319!", label="Author\nauthorId, name, country"];
+ Book [pos="90,161!", label="Book\nbookId, title, category\nprice"];
+ Customer [pos="533,39!", label="Customer\ncustomerId, name, email"];
+ Order [pos="533,253!", label="Order\norderId, date, status\naddress"];
+ Item [pos="315,253!", label="OrderItem\nquantity, price"];
+ Review [pos="290,39!", label="Review\nreviewId, rating\ncomment, date"];
+ Author -- Book [label="M:N\n1–5 authors/book\n1–30 books/author (typical)"];
+ Customer -- Order [label="1:N\n0–20/year (typical)"];
+ Order -- Item [label="1:N\n1–10/order"];
+ Book -- Review [label="1:N\n0–50 (typical)"];
+ Customer -- Review [label="1:N\n0–5/year (typical)"];
+ Book -- Item [label="1:N\n0–100/year (typical)"];
+}

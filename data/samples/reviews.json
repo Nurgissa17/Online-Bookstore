@@ -1,0 +1,10 @@
+{
+  "_id": 501,
+  "bookId": 101,
+  "customerId": 301,
+  "rating": 5,
+  "comment": "A very interesting book",
+  "date": {
+    "$date": "2026-12-25T00:00:00Z"
+  }
+}

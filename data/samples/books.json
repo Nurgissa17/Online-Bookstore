@@ -1,0 +1,12 @@
+{
+  "_id": 101,
+  "title": "Animal Farm",
+  "category": "Fiction",
+  "price": 3000,
+  "authors": [
+    {
+      "authorId": 201,
+      "name": "George Orwell"
+    }
+  ]
+}

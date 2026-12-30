@@ -1,0 +1,15 @@
+digraph CRD {
+ graph [layout=neato, bgcolor="white", pad=0.12, splines=line, overlap=true, outputorder=edgesfirst, fontname="DejaVu Sans"];
+ node [shape=record, fontname="DejaVu Sans", fontsize=12, color="#333333", style="filled", fillcolor="#f4f4f4", margin="0.10,0.07"];
+ edge [fontname="DejaVu Sans", fontsize=10.5, color="#555555", arrowsize=0.65];
+ authors [pos="94,40!",label="{authors|_id, name, country\l}"];
+ books [pos="94,270!",label="{books|_id, title, category\lprice\l|authors[] (embedded, 1–5)\lauthorId, name\l}"];
+ customers [pos="560,40!",label="{customers|_id, name, email\l}"];
+ orders [pos="560,270!",label="{orders|_id, customerId, status\ldate, address, total\l|items[] (embedded, 1–10)\lbookId, title, quantity, price\l}"];
+ reviews [pos="322,40!",label="{reviews|_id, bookId, customerId\lrating, comment, date\l}"];
+ books -> authors [label="M:N\nauthors.authorId"];
+ orders -> customers [label="N:1\ncustomerId"];
+ orders -> books [label="M:N\nitems.bookId"];
+ reviews -> books [label="N:1\nbookId"];
+ reviews -> customers [label="N:1\ncustomerId"];
+}
